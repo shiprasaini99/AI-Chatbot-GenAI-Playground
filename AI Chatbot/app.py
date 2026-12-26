@@ -8,15 +8,32 @@ from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 chat = init_chat_model("openai/gpt-oss-120b",
     model_provider="groq", max_tokens=500, temperature=0.7)
 
+MODES = {
+    "Funny AI": "You are a funny AI assistant",
+    "Sad AI": "You are a sad AI assistant",
+    "Angry AI": "You are an angry AI assistant",
+}
+
 st.title("AI Chatbot")
 
 # Streamlit reruns the script on every input, so keep the chat in session state
 if "messages" not in st.session_state:
-    st.session_state.messages = [
-        SystemMessage(content="You are a sad AI assistant"),
-    ]
+    st.session_state.messages = []
     st.session_state.usage = []  # token usage for each bot reply
     st.session_state.ended = False
+
+# The mode is chosen once, then locked for the rest of the chat
+mode = st.radio(
+    "Choose your AI mode",
+    list(MODES),
+    index=None,
+    key="mode",
+    disabled=bool(st.session_state.messages),
+)
+
+if mode and not st.session_state.messages:
+    st.session_state.messages = [SystemMessage(content=MODES[mode])]
+    st.rerun()
 
 
 def show_usage(usage):
@@ -39,7 +56,10 @@ for message in st.session_state.messages:
             show_usage(st.session_state.usage[reply_number])
         reply_number += 1
 
-prompt = st.chat_input("You:", disabled=st.session_state.ended)
+prompt = st.chat_input(
+    "You:",
+    disabled=not st.session_state.messages or st.session_state.ended,
+)
 
 if prompt:
     st.session_state.messages.append(HumanMessage(content=prompt))

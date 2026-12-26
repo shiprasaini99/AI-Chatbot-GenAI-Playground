@@ -8,10 +8,24 @@ chat = init_chat_model("openai/gpt-oss-120b",
 
 # print(chat)
 
-messages = [
-    SystemMessage(content="You are a funny AI assistant"),
-
-]
+print("Choose your AI mode")
+print("Press 1 for Funny AI")
+print("Press 2 for Sad AI")
+print("Press 3 for Angry AI")
+mode = input("Enter your choice (1, 2, or 3): ")
+if mode == "1":
+    messages = [
+        SystemMessage(content="You are a funny AI assistant"),
+    ]
+elif mode == "2":
+    messages = [
+        SystemMessage(content="You are a sad AI assistant"),
+    ]
+elif mode == "3":
+    messages = [
+        SystemMessage(content="You are an angry AI assistant"),
+    ]
+    
 
 while(True):
     prompt = input("You: ")
