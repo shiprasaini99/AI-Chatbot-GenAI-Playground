@@ -1,0 +1,27 @@
+langchain
+langchain-core
+langchain-community
+langgraph
+
+# LLM integrations
+langchain-openai
+langchain-google-genai
+langchain-groq
+langchain-mistralai
+
+# Environment variables
+python-dotenv
+
+# Vector database
+faiss-cpu
+
+# Tokenization
+tiktoken
+
+# Backend API
+fastapi
+uvicorn
+requests
+
+# Hugging Face integration
+langchain-huggingface
